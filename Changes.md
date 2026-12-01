@@ -5,6 +5,12 @@ All notable changes to Affix.pm will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Very minor builder tweaks. No functional changes.
+
 ## [v1.4.3] - 2026-11-21
 
 I've added specialized monolithic XSUBs for many ordinary scalar calls which is how I'd planned early versions of Dyn.pm to behave. Because benchmarks matter.
