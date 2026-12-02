@@ -16,6 +16,7 @@ jobs:
   freebsd:
     name: FreeBSD
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '14.1'
       checkout_submodules: 'recursive'
@@ -42,6 +43,7 @@ jobs:
   linux:
     name: Linux
     uses: sanko/workflow-testing/.github/workflows/run-direct.yml@main
+    secrets: inherit
     with:
       checkout_submodules: 'recursive'
       task: |
@@ -103,6 +105,7 @@ jobs:
   macos:
     name: macOS
     uses: sanko/workflow-testing/.github/workflows/run-direct.yml@main
+    secrets: inherit
     with:
       checkout_submodules: 'recursive'
       task: |
@@ -154,6 +157,7 @@ jobs:
   openbsd:
     name: OpenBSD
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '7.8'
       checkout_submodules: 'recursive'
@@ -183,6 +187,7 @@ jobs:
   netbsd:
     name: NetBSD
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '11.0'
       checkout_submodules: 'recursive'
@@ -213,6 +218,7 @@ jobs:
   dragonflybsd:
     name: DragonFly BSD
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '6.4.0'
       checkout_submodules: 'recursive'
@@ -241,6 +247,7 @@ jobs:
   solaris:
     name: Solaris
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '11.4'
       checkout_submodules: 'recursive'
@@ -272,6 +279,7 @@ jobs:
   omnios:
     name: OmniOS
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: 'r151050'
       checkout_submodules: 'recursive'
@@ -303,6 +311,7 @@ jobs:
   haiku:
     name: Haiku
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: 'r1beta6'
       checkout_submodules: 'recursive'
@@ -331,6 +340,7 @@ jobs:
   hurd:
     name: GNU Hurd
     uses: sanko/workflow-testing/.github/workflows/run-vm.yml@main
+    secrets: inherit
     with:
       os_version: '2025'
       checkout_submodules: 'recursive'
@@ -359,6 +369,7 @@ jobs:
   windows:
     name: Windows
     uses: sanko/workflow-testing/.github/workflows/run-direct.yml@main
+    secrets: inherit
     with:
       checkout_submodules: 'recursive'
       task: |
