@@ -1934,9 +1934,9 @@ CASE_OP_PUSH_BOOL:                                                              
 CASE_OP_PUSH_SINT8:                                                                                               \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(int8_t), c_args[step->data.index])                             \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(int8_t *)ptr = (int8_t)SvIV(sv);                                                                    \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1944,9 +1944,9 @@ CASE_OP_PUSH_SINT8:                                                             
 CASE_OP_PUSH_UINT8:                                                                                               \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(uint8_t), c_args[step->data.index])                            \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(uint8_t *)ptr = (uint8_t)SvUV(sv);                                                                  \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1954,9 +1954,9 @@ CASE_OP_PUSH_UINT8:                                                             
 CASE_OP_PUSH_SINT16:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(int16_t), c_args[step->data.index])                            \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(int16_t *)ptr = (int16_t)SvIV(sv);                                                                  \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1964,9 +1964,9 @@ CASE_OP_PUSH_SINT16:                                                            
 CASE_OP_PUSH_UINT16:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(uint16_t), c_args[step->data.index])                           \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(uint16_t *)ptr = (uint16_t)SvUV(sv);                                                                \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1974,9 +1974,9 @@ CASE_OP_PUSH_UINT16:                                                            
 CASE_OP_PUSH_SINT32:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(int32_t), c_args[step->data.index])                            \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(int32_t *)ptr = (int32_t)SvIV(sv);                                                                  \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1984,9 +1984,9 @@ CASE_OP_PUSH_SINT32:                                                            
 CASE_OP_PUSH_UINT32:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(uint32_t), c_args[step->data.index])                           \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(uint32_t *)ptr = (uint32_t)SvUV(sv);                                                                \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -1994,9 +1994,9 @@ CASE_OP_PUSH_UINT32:                                                            
 CASE_OP_PUSH_SINT64:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(int64_t), c_args[step->data.index])                            \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(int64_t *)ptr = (int64_t)SvIV(sv);                                                                  \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -2004,9 +2004,9 @@ CASE_OP_PUSH_SINT64:                                                            
 CASE_OP_PUSH_UINT64:                                                                                              \
         {                                                                                                         \
             SV * sv = ST(step->data.index);                                                                       \
-            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             U32 flags = SvFLAGS(sv);                                                                              \
             AFFIX_TRY_DIRECT_INT(sv, flags, sizeof(uint64_t), c_args[step->data.index])                           \
+            void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             *(uint64_t *)ptr = (uint64_t)SvUV(sv);                                                                \
             c_args[step->data.index] = ptr;                                                                       \
             DISPATCH();                                                                                           \
@@ -2162,6 +2162,10 @@ CASE_OP_PUSH_POINTER:                                                           
             void * ptr = (char *)args_buffer + step->data.c_arg_offset;                                           \
             c_args[step->data.index] = ptr;                                                                       \
             U32 flags = SvFLAGS(sv);                                                                              \
+            if ((flags & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK && sizeof(UV) == sizeof(void *)) {             \
+                c_args[step->data.index] = (void *)&SvUVX(sv);                                                    \
+                DISPATCH();                                                                                       \
+            }                                                                                                     \
             if ((flags & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK)                                               \
                 *(void **)ptr = INT2PTR(void *, SvUVX(sv));                                                       \
             else if (!SvOK(sv)) {                                                                                 \
@@ -2301,7 +2305,7 @@ CASE_OP_DONE:                                                                   
             ret_sv = &PL_sv_undef;                                                                                \
             break;                                                                                                \
         case OP_RET_BOOL:                                                                                         \
-            sv_setbool(TARG, *(bool *)ret_buffer);                                                                \
+            ret_sv = *(bool *)ret_buffer ? &PL_sv_yes : &PL_sv_no;                                                \
             break;                                                                                                \
         case OP_RET_SINT8:                                                                                        \
             sv_setiv(TARG, *(int8_t *)ret_buffer);                                                                \
@@ -5407,6 +5411,43 @@ void push_struct(pTHX_ Affix * affix, const infix_type * type, SV * sv, void * p
                 memcpy(member_ptr, &current, sz);
             }
             else {
+                const infix_type * mt = member->type;
+                if (mt->category == INFIX_TYPE_PRIMITIVE) {
+                    U32 f = SvFLAGS(*member_sv_ptr);
+                    switch (mt->meta.primitive_id) {
+                    case INFIX_PRIMITIVE_DOUBLE:
+                        *(double *)member_ptr = ((f & (SVf_NOK | SVs_GMG | SVf_ROK)) == SVf_NOK) ? SvNVX(*member_sv_ptr)
+                                                                                                 : SvNV(*member_sv_ptr);
+                        continue;
+                    case INFIX_PRIMITIVE_FLOAT:
+                        *(float *)member_ptr = ((f & (SVf_NOK | SVs_GMG | SVf_ROK)) == SVf_NOK)
+                            ? (float)SvNVX(*member_sv_ptr)
+                            : (float)SvNV(*member_sv_ptr);
+                        continue;
+                    case INFIX_PRIMITIVE_SINT32:
+                        *(int32_t *)member_ptr = ((f & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK)
+                            ? (int32_t)SvIVX(*member_sv_ptr)
+                            : (int32_t)SvIV(*member_sv_ptr);
+                        continue;
+                    case INFIX_PRIMITIVE_UINT32:
+                        *(uint32_t *)member_ptr = ((f & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK)
+                            ? (uint32_t)SvUVX(*member_sv_ptr)
+                            : (uint32_t)SvUV(*member_sv_ptr);
+                        continue;
+                    case INFIX_PRIMITIVE_SINT64:
+                        *(int64_t *)member_ptr = ((f & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK)
+                            ? (int64_t)SvIVX(*member_sv_ptr)
+                            : (int64_t)SvIV(*member_sv_ptr);
+                        continue;
+                    case INFIX_PRIMITIVE_UINT64:
+                        *(uint64_t *)member_ptr = ((f & (SVf_IOK | SVs_GMG | SVf_ROK)) == SVf_IOK)
+                            ? (uint64_t)SvUVX(*member_sv_ptr)
+                            : (uint64_t)SvUV(*member_sv_ptr);
+                        continue;
+                    default:
+                        break;
+                    }
+                }
                 sv2ptr(aTHX_ affix, *member_sv_ptr, member_ptr, member->type);
             }
         }

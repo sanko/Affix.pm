@@ -2078,17 +2078,9 @@ XS_INTERNAL(XS_main_get_mock_cxx_dtor_calls) {
 }
 
 /**
- * @brief Helper to verify if a VTable belongs to the Affix system (v1 or v2).
+ * @brief Helper to verify if a VTable belongs to the Affix system.
  */
-int is_v2_vtable(MGVTBL * v) {
-    if (!v)
-        return 0;
-    return (v == &vtbl_sint8 || v == &vtbl_uint8 || v == &vtbl_sint16 || v == &vtbl_uint16 || v == &vtbl_sint32 ||
-            v == &vtbl_uint32 || v == &vtbl_sint64 || v == &vtbl_uint64 || v == &vtbl_sint128 || v == &vtbl_uint128 ||
-            v == &vtbl_float || v == &vtbl_double || v == &vtbl_float16 || v == &vtbl_bool || v == &vtbl_void ||
-            v == &vtbl_bitfield || v == &vtbl_pointer || v == &vtbl_array || v == &string_vtable ||
-            v == &wstring_vtable || v == &vtbl_lazy_aggregate || v == &vtbl_enum || v == &vtbl_buffer);
-}
+int is_v2_vtable(MGVTBL * v) { return v && v->svt_free == free_v2_pin; }
 
 /**
  * @brief Internal helper to safely extract a pointer address from a Perl scalar.
@@ -2185,38 +2177,27 @@ bool is_pin_v2(pTHX_ SV * sv) {
         return false;
     if (sv_isobject(sv) && sv_derived_from(sv, "Affix::Memory"))
         return true;
-
-    SV * target = (SvROK(sv) && !sv_isobject(sv)) ? SvRV(sv) : sv;
-    if (SvMAGICAL(target)) {
-        MAGIC * mg = mg_find(target, PERL_MAGIC_ext);
-
-        while (mg) {
-            if (is_v2_vtable(mg->mg_virtual))
-                return true;
-            mg = mg->mg_moremagic;
-        }
-    }
-    return false;
+    return get_pin_v2(aTHX_ sv) != nullptr;
 }
 
 /**
- * @brief Utility to extract the 2.0 pin payload from an SV.
+ * @brief Utility to extract the pin payload from an SV.
  * @param sv The Perl Scalar.
  * @return Pointer to the Affix_Pin_2_Point_Oh struct, or nullptr if not a v2 pin.
  */
 Affix_Pin_2_Point_Oh * get_pin_v2(pTHX_ SV * sv) {
-    if (!is_pin_v2(aTHX_ sv))
+    if (!sv)
         return nullptr;
-
-    SV * target = SvROK(sv) ? SvRV(sv) : sv;
+    SV * target = (SvROK(sv) && !sv_isobject(sv)) ? SvRV(sv) : sv;
     if (!SvMAGICAL(target))
         return nullptr;
-
     MAGIC * mg = mg_find(target, PERL_MAGIC_ext);
-    while (mg && !is_v2_vtable(mg->mg_virtual))
+    while (mg) {
+        if (is_v2_vtable(mg->mg_virtual))
+            return (Affix_Pin_2_Point_Oh *)mg->mg_ptr;
         mg = mg->mg_moremagic;
-
-    return mg ? (Affix_Pin_2_Point_Oh *)mg->mg_ptr : nullptr;
+    }
+    return nullptr;
 }
 
 /**
