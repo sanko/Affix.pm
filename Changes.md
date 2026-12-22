@@ -5,6 +5,21 @@ All notable changes to Affix.pm will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Expanded specialized monolithic XSUBs experiment.
+
+### Fixed
+
+- Calls passing String, WString, pointers to primitives, or unblessed references no longer allocate a 4KB heap arena through infix or register per-call scope destructors; short arguments are now handled via 16-byte aligned stack bump buffers.
+- Fixed-size stack buffers now handle typical calls (up to 16 arguments and 32-byte returns) without dynamic allocations or runtime alignment math.
+- Replaced runtime integer division and multiplication alignment math with power-of-two bitmask arithmetic in the call trigger.
+  Overhauled variadic function calls. I need to keep an eye on this but I've yet to see a failure...
+- Narrowed `maybe_lazy_args` checking so arguments that can't carry lazy aggregate magic (primitives, strings, simple pointers, enums, callbacks) no longer trigger an argument-scanning loop on every call.
+- Bypass Perl's `sv_2nv`/`sv_2iv` functions when values aren't magical.
+
 ## [v1.4.4] - 2026-12-02
 
 ### Changed
