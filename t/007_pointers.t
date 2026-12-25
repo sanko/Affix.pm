@@ -233,9 +233,8 @@ subtest 'Pointer Arithmetic and String Utils' => sub {
     };
 };
 subtest 'bugfix https://github.com/sanko/Affix.pm/issues/229' => sub {
-    my $wchar_sz = $^O eq 'MSWin32' ? 2          : 4;
-    my $libc     = $^O eq 'MSWin32' ? 'ucrtbase' : undef;
-    affix $libc => 'wcslen', [ Pointer [Void] ] => Size_t;
+    my $wchar_sz = sizeof(WChar);
+    affix libc() => 'wcslen', [ Pointer [Void] ] => Size_t;
     subtest 'strdup terminates with sizeof(wchar_t) NUL bytes' => sub {
         my $enc  = $wchar_sz == 2 ? 'UTF-16LE' : 'UTF-32LE';
         my $text = 'alpha';
